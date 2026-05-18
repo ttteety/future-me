@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Future Me — Letters to Tomorrow</title>
+  <meta name="description" content="Write a sealed letter to your future self. Open it when the stars align." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Spectral:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&family=JetBrains+Mono:wght@300;400;500&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Atmospheric layers -->
+  <div class="grain" aria-hidden="true"></div>
+  <div class="starfield" id="starfield" aria-hidden="true"></div>
+  <div class="vignette" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <a class="brand" href="#top">
+      <span class="brand-mark">✦</span>
+      <span class="brand-name">Future <em>Me</em></span>
+    </a>
+
+    <nav class="header-meta">
+      <span class="header-date" id="headerDate"></span>
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle light and dark theme">
+        <span class="toggle-track">
+          <span class="toggle-thumb">
+            <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M19.5 14.5A8 8 0 1 1 9.5 4.5a7 7 0 0 0 10 10z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.4"/>
+              <g stroke="currentColor" stroke-width="1.4" stroke-linecap="round">
+                <line x1="12" y1="2.5" x2="12" y2="5"/>
+                <line x1="12" y1="19" x2="12" y2="21.5"/>
+                <line x1="2.5" y1="12" x2="5" y2="12"/>
+                <line x1="19" y1="12" x2="21.5" y2="12"/>
+                <line x1="5.2" y1="5.2" x2="6.9" y2="6.9"/>
+                <line x1="17.1" y1="17.1" x2="18.8" y2="18.8"/>
+                <line x1="5.2" y1="18.8" x2="6.9" y2="17.1"/>
+                <line x1="17.1" y1="6.9" x2="18.8" y2="5.2"/>
+              </g>
+            </svg>
+          </span>
+        </span>
+      </button>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <p class="eyebrow"><span class="dash">—</span> A correspondence across time <span class="dash">—</span></p>
+      <h1 class="display" aria-label="Letters to the Future">
+        <span class="word" style="--d:.05s">Letters</span>
+        <span class="word italic" style="--d:.18s">to&nbsp;the</span>
+        <span class="word" style="--d:.32s">Future</span>
+      </h1>
+      <p class="lede" style="--d:.6s">
+        Write to who you'll become.<br />
+        Seal it with a date. Open it<br />
+        <em>when the stars align.</em>
+      </p>
+
+      <div class="hero-ornament" aria-hidden="true">
+        <svg viewBox="0 0 240 24">
+          <line x1="0" y1="12" x2="92" y2="12" stroke="currentColor" stroke-width="0.6"/>
+          <circle cx="100" cy="12" r="1.4" fill="currentColor"/>
+          <path d="M112 12 L120 4 L128 12 L120 20 Z" fill="none" stroke="currentColor" stroke-width="0.6"/>
+          <circle cx="140" cy="12" r="1.4" fill="currentColor"/>
+          <line x1="148" y1="12" x2="240" y2="12" stroke="currentColor" stroke-width="0.6"/>
+        </svg>
+      </div>
+    </section>
+
+    <!-- ROTATING QUOTE -->
+    <section class="quote-marquee" aria-live="polite">
+      <p class="quote" id="quote">
+        <span class="qmark">“</span>
+        <span class="qtext">The future depends on what you do today.</span>
+        <span class="qmark close">”</span>
+      </p>
+      <p class="quote-attr" id="quoteAttr">— Mahatma Gandhi</p>
+    </section>
+
+    <!-- COMPOSE -->
+    <section class="compose" id="compose">
+      <header class="section-header">
+        <span class="line"></span>
+        <h2>Compose a Letter</h2>
+        <span class="line"></span>
+      </header>
+
+      <form id="letterForm" class="letter-form" novalidate>
+        <div class="paper">
+          <div class="paper-edge top"></div>
+
+          <div class="field field-inline">
+            <label for="name">From</label>
+            <input type="text" id="name" name="name" maxlength="60" placeholder="Your name, signed in ink" required />
+          </div>
+
+          <div class="field">
+            <label for="message">The letter</label>
+            <textarea id="message" name="message" rows="7" maxlength="2000" placeholder="Dear future me,&#10;&#10;Today I am thinking about…" required></textarea>
+            <span class="char-count" id="charCount">0 / 2000</span>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="unlockDate">To be opened on</label>
+              <input type="datetime-local" id="unlockDate" name="unlockDate" required />
+            </div>
+            <div class="field quick-picks">
+              <label>Or in</label>
+              <div class="chips">
+                <button type="button" class="chip" data-days="7">7 days</button>
+                <button type="button" class="chip" data-days="30">1 month</button>
+                <button type="button" class="chip" data-days="180">6 months</button>
+                <button type="button" class="chip" data-days="365">1 year</button>
+                <button type="button" class="chip" data-days="1825">5 years</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <p class="form-hint" id="formHint">Your letter is stored privately in this browser.</p>
+            <button type="submit" class="seal-button">
+              <span class="seal-text">Seal &amp; Send</span>
+              <span class="seal-emblem" aria-hidden="true">
+                <svg viewBox="0 0 28 28">
+                  <circle cx="14" cy="14" r="11" fill="none" stroke="currentColor" stroke-width="1.2"/>
+                  <circle cx="14" cy="14" r="6.5" fill="none" stroke="currentColor" stroke-width="0.8"/>
+                  <path d="M14 7 L15.6 12.4 L21 12.6 L16.7 16 L18.2 21.4 L14 18.3 L9.8 21.4 L11.3 16 L7 12.6 L12.4 12.4 Z" fill="currentColor"/>
+                </svg>
+              </span>
+            </button>
+          </div>
+
+          <div class="paper-edge bottom"></div>
+        </div>
+      </form>
+    </section>
+
+    <!-- ARCHIVE -->
+    <section class="archive" id="archive">
+      <header class="section-header">
+        <span class="line"></span>
+        <h2>The Archive</h2>
+        <span class="line"></span>
+      </header>
+
+      <div class="archive-meta">
+        <p class="archive-count" id="archiveCount">No letters yet</p>
+        <div class="archive-filters" role="tablist">
+          <button class="filter active" data-filter="all" role="tab" aria-selected="true">All</button>
+          <button class="filter" data-filter="sealed" role="tab" aria-selected="false">Sealed</button>
+          <button class="filter" data-filter="opened" role="tab" aria-selected="false">Unsealed</button>
+        </div>
+      </div>
+
+      <div class="letters" id="letters"></div>
+
+      <div class="empty-state" id="emptyState">
+        <div class="empty-emblem" aria-hidden="true">
+          <svg viewBox="0 0 64 64">
+            <rect x="8" y="16" width="48" height="34" rx="2" fill="none" stroke="currentColor" stroke-width="0.8"/>
+            <path d="M8 18 L32 36 L56 18" fill="none" stroke="currentColor" stroke-width="0.8"/>
+            <circle cx="32" cy="38" r="6" fill="none" stroke="currentColor" stroke-width="0.6" opacity="0.6"/>
+          </svg>
+        </div>
+        <p>Your archive is empty.<br /><em>The first letter you seal will appear here.</em></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-ornament" aria-hidden="true">
+      <svg viewBox="0 0 100 8">
+        <line x1="0" y1="4" x2="42" y2="4" stroke="currentColor" stroke-width="0.4"/>
+        <circle cx="50" cy="4" r="1" fill="currentColor"/>
+        <line x1="58" y1="4" x2="100" y2="4" stroke="currentColor" stroke-width="0.4"/>
+      </svg>
+    </div>
+    <p>Made for moments yet to come.</p>
+    <p class="footer-meta">Stored locally · No accounts · No servers</p>
+  </footer>
+
+  <!-- REVEAL OVERLAY -->
+  <div class="reveal-overlay" id="revealOverlay" aria-hidden="true">
+    <div class="reveal-content">
+      <div class="reveal-seal">
+        <svg viewBox="0 0 80 80">
+          <circle cx="40" cy="40" r="34" fill="none" stroke="currentColor" stroke-width="1"/>
+          <circle cx="40" cy="40" r="22" fill="none" stroke="currentColor" stroke-width="0.6"/>
+          <path d="M40 18 L43.4 32.2 L58 32.6 L46.4 41.4 L50.2 55.6 L40 47.2 L29.8 55.6 L33.6 41.4 L22 32.6 L36.6 32.2 Z" fill="currentColor"/>
+        </svg>
+      </div>
+      <p class="reveal-eyebrow">A letter from</p>
+      <h3 class="reveal-from" id="revealFrom"></h3>
+      <p class="reveal-date" id="revealDate"></p>
+      <div class="reveal-message" id="revealMessage"></div>
+      <button class="reveal-close" id="revealClose">Close letter</button>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
